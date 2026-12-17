@@ -11,6 +11,7 @@
   python scripts/verify_p35_reg_source.py          # 只读：登录 + reg_id 过滤 + ACTIVE 全量 + 登记单存在性
   python scripts/verify_p35_reg_source.py --write # 追加自清理写流程（REG 来源回填→防重409→软删）
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import sys
 import time
@@ -19,7 +20,7 @@ import urllib.request
 
 BASE = "http://127.0.0.1:8000"
 USERNAME = "admin"
-PASSWORD = "Admin@123"
+PASSWORD = admin_password()
 
 passed = 0
 failed = 0

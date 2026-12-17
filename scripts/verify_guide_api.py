@@ -4,6 +4,7 @@
 用法：python scripts/verify_guide_api.py
 依赖：后端 http://127.0.0.1:8000 已启动，内置 admin/Admin@123。
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import urllib.parse
 import urllib.request
@@ -26,7 +27,7 @@ def call(method, path, token=None, payload=None, raw=False):
 
 
 def main():
-    lg = call("POST", "/auth/login", payload={"username": "admin", "password": "Admin@123"})
+    lg = call("POST", "/auth/login", payload={"username": "admin", "password": admin_password()})
     assert lg["code"] == 0, lg
     token = lg["data"]["token"]
 

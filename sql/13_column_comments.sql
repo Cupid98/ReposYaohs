@@ -5,7 +5,7 @@
 -- 特性     : 仅执行 COMMENT ON TABLE/COLUMN，不改动任何表结构与业务数据；
 --            COMMENT 为覆盖式写入，脚本可重复执行（幂等）。
 -- 执行方式 : set NLS_LANG=AMERICAN_AMERICA.AL32UTF8
---            sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @13_column_comments.sql
+--            sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @13_column_comments.sql
 -- 说明     : 表注释以库内现有注释为准；字段注释优先级 人工整理 > 库内现有 > 外键/通用兜底。
 -- ============================================================================
 SET DEFINE OFF

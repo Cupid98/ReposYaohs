@@ -37,6 +37,6 @@ def ensure_admin() -> None:
                     "INSERT INTO t_sys_user_role (user_id, role_id, created_at) VALUES (:u, :r, SYSDATE)",
                     {"u": new_id, "r": role_id},
                 )
-        print(f"[init] 已创建内置管理员 admin（默认密码 {settings.admin_default_password}），请尽快修改。")
+        print("[init] 已创建内置管理员 admin（初始密码取自 ADMIN_DEFAULT_PASSWORD），请尽快登录并修改。")
     except Exception as exc:  # 数据库未就绪等情况不阻塞启动
         print(f"[init] 管理员初始化跳过：{type(exc).__name__}: {str(exc)[:160]}")

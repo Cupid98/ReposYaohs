@@ -12,7 +12,7 @@ import time
 
 from app.core.config import settings
 
-SECRET = settings.jwt_secret or "tjk-dev-secret-change-me-2026"
+SECRET = settings.jwt_secret  # 由 config.get_settings() 保证非空：生产强制 JWT_SECRET，开发使用本机兜底
 TOKEN_TTL_SECONDS = int(settings.jwt_expire_minutes) * 60
 PBKDF2_ITERATIONS = 120_000
 

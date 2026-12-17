@@ -6,7 +6,8 @@
 -- 规范       : IDENTITY 主键、审计四字段、IS_DELETED 逻辑删除、UK/FK/IDX 命名
 -- 幂等说明   : 8 张表为首次 CREATE（Oracle 19c 不支持 CREATE TABLE IF NOT EXISTS）；
 --              演示人员种子按身份证号 NOT EXISTS 幂等，可重复执行种子段。
--- 执行方式   : sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @07_biz_core.sql
+-- 执行方式   : sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @07_biz_core.sql
+-- 数据声明   : 脚本内张三/李四等人员姓名、身份证号、手机号均为虚构演示数据，仅用于功能验证；生产环境请勿导入演示种子。
 -- 注意       : 本脚本仅建表与演示种子，不删除任何现有表/数据；执行前请确认。
 -- ============================================================================
 SET DEFINE OFF

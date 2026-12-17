@@ -83,8 +83,8 @@ npm run dev
 
 ## 四、数据库初始化（空库）
 
-连接：`127.0.0.1:1521/ORCL19`（非 CDB，SID 与服务名一致）；业务用户 `HCCHECK / Hccheck2026`，
-管理用户 `system / orcl`（仅初始化与运维）。执行 SQL 前建议 `set NLS_LANG=AMERICAN_AMERICA.AL32UTF8` 防中文乱码。
+连接：`127.0.0.1:1521/ORCL19`（非 CDB，SID 与服务名一致）；业务用户 `HCCHECK / <HCCHECK_PASSWORD>`，
+管理用户 `system / <SYSTEM_PASSWORD>`（仅初始化与运维）。执行 SQL 前建议 `set NLS_LANG=AMERICAN_AMERICA.AL32UTF8` 防中文乱码。
 
 | 顺序 | 脚本 | 执行身份 | 作用 | 说明 |
 |---:|---|---|---|---|
@@ -147,3 +147,10 @@ npm run dev
 - **前端刷新 404**：生产 Nginx/IIS 需配置 history 路由回退到 `index.html`（见部署指南）。
 - **端口占用**：后端改 `backend/.env` 的 `APP_PORT`，前端改 `frontend/vite.config.js`。
 - **ICD-10 全量导入**：当前为样本数据，全量导入前须确认数据源来源与授权。
+
+## 九、安全与演示数据说明
+
+- **演示数据均为虚构**：`sql/06`、`sql/07`、`sql/08`、`sql/12` 中的人员姓名、身份证号、手机号、单位与黑名单记录仅用于功能演示，不对应真实个人；**正式客户库请勿执行 `08_demo_complete.sql`、`12_blacklist_demo.sql`**。
+- **默认口令仅限本机演示**：内置管理员初始密码 `admin / Admin@123`、开发库业务用户口令均为演示默认值。生产部署必须在 `backend/.env` 设置强 `ORACLE_PASSWORD`、`JWT_SECRET`、`ADMIN_DEFAULT_PASSWORD`，并在首次登录后立即修改 admin 密码；`APP_ENV=prod` 时若未设置 `JWT_SECRET`，后端将拒绝启动。
+- **凭据不入库**：`backend/.env` 已被 `.gitignore` 排除；`scripts/` 下验证 / 诊断脚本统一从环境变量或 `backend/.env` 读取口令（见 `scripts/_env.py`），公开仓库不含真实口令。
+- **公开仓库与商业交付**：本仓库用于产品演示、求职展示与客户部署参考；客户现场部署包、定制分支与运维脚本通过私有渠道交付，源码授权、实施与运维服务以双方合同约定为准。

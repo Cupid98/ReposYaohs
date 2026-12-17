@@ -484,7 +484,7 @@ ENUMS = [
 # ----------------------------------------------------------------------------
 INIT_ORDER = [
     ("sql/03_create_hccheck_user.sql", "system",
-     "创建业务用户 HCCHECK 并授权（CONNECT/RESOURCE/UNLIMITED TABLESPACE），重置密码为 Hccheck2026",
+     "创建业务用户 HCCHECK 并授权（CONNECT/RESOURCE/UNLIMITED TABLESPACE），重置密码为 <HCCHECK_PASSWORD>",
      "用户已存在时忽略 ORA-01920 并重置密码；仅在全新库执行一次"),
     ("sql/01_schema_mvp.sql", "HCCHECK",
      "首期建表：科室/用户/角色/用户角色、字典分类与项、ICD 章与疾病编码（共 8 表）",

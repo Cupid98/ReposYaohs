@@ -8,6 +8,7 @@
 
 用法：python scripts/verify_e2e_transfer_blacklist.py
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import sys
 import time
@@ -16,7 +17,7 @@ import urllib.request
 
 BASE = "http://127.0.0.1:8000"
 USERNAME = "admin"
-PASSWORD = "Admin@123"
+PASSWORD = admin_password()
 
 passed = 0
 failed = 0

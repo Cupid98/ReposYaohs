@@ -10,9 +10,12 @@
 """
 import oracledb
 
-DSN = "127.0.0.1:1521/ORCL19"
-USER = "HCCHECK"
-PWD = "Hccheck2026"
+from _env import oracle_config
+
+_DB = oracle_config()
+DSN = _DB["dsn"]
+USER = _DB["user"]
+PWD = _DB["password"]
 RID = 1   # 历史已发证单据（reg_id=1），避免与用户正在测的 reg#61 冲突
 DID = 1
 

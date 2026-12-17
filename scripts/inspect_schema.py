@@ -8,9 +8,12 @@ import os
 
 import oracledb
 
-DSN = "127.0.0.1:1521/ORCL19"
-USER = "HCCHECK"
-PWD = "Hccheck2026"
+from _env import oracle_config
+
+_DB = oracle_config()
+DSN = _DB["dsn"]
+USER = _DB["user"]
+PWD = _DB["password"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs", "schema-inventory.json")
 
 

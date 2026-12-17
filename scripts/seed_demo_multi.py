@@ -11,6 +11,7 @@
 用法：
     $env:PYTHONIOENCODING="utf-8"; python scripts/seed_demo_multi.py
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import urllib.request
 import urllib.error
@@ -18,7 +19,7 @@ from collections import Counter
 
 BASE = "http://127.0.0.1:8000/api"
 BATCH = "DEMO-MULTI-20261216"
-ADMIN = {"username": "admin", "password": "Admin@123"}
+ADMIN = {"username": "admin", "password": admin_password()}
 
 # 禁用系统代理，避免本地请求被挂起
 _OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))

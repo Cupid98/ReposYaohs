@@ -2,6 +2,7 @@
 """P2-1 查询统计接口冒烟：登录 admin，调用 overview/workload/arrival，打印关键结果。
 只读，不写库。用法：python scripts/verify_stats.py
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import urllib.request
 
@@ -23,7 +24,7 @@ def get(path, token):
 
 
 def main():
-    login = post("/auth/login", {"username": "admin", "password": "Admin@123"})
+    login = post("/auth/login", {"username": "admin", "password": admin_password()})
     assert login.get("code") == 0, login
     token = login["data"]["token"]
     print("[OK] login as admin")

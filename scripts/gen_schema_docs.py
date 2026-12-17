@@ -141,7 +141,7 @@ def main():
         "-- 特性     : 仅执行 COMMENT ON TABLE/COLUMN，不改动任何表结构与业务数据；",
         "--            COMMENT 为覆盖式写入，脚本可重复执行（幂等）。",
         "-- 执行方式 : set NLS_LANG=AMERICAN_AMERICA.AL32UTF8",
-        "--            sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @13_column_comments.sql",
+        "--            sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @13_column_comments.sql",
         "-- 说明     : 表注释以库内现有注释为准；字段注释优先级 人工整理 > 库内现有 > 外键/通用兜底。",
         "-- ============================================================================",
         "SET DEFINE OFF",
@@ -303,7 +303,7 @@ def main():
     a("")
     a("### 8.1 连接与字符集")
     a("")
-    a("- 连接串：`127.0.0.1:1521/ORCL19`（非 CDB，服务名即 ORCL19）；业务用户 `HCCHECK / Hccheck2026`。")
+    a("- 连接串：`127.0.0.1:1521/ORCL19`（非 CDB，服务名即 ORCL19）；业务用户 `HCCHECK / <HCCHECK_PASSWORD>`。")
     a("- 客户端执行 SQL 前设置 `NLS_LANG=AMERICAN_AMERICA.AL32UTF8`，避免中文注释/数据乱码。")
     a("- 后端通过 python-oracledb thin 模式连接，无需安装 Oracle Instant Client。")
     a("")
@@ -311,14 +311,14 @@ def main():
     a("")
     a("```bat")
     a('set NLS_LANG=AMERICAN_AMERICA.AL32UTF8')
-    a('sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @sql\\13_column_comments.sql')
+    a('sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @sql\\13_column_comments.sql')
     a("```")
     a("该脚本只写数据字典注释，不锁表、不改数据，可重复执行；执行后可用 "
       "`SELECT table_name, comments FROM user_tab_comments` 与 `user_col_comments` 核对。")
     a("")
     a("### 8.3 备份建议")
     a("")
-    a("- 生产库建议每日逻辑备份：`expdp HCCHECK/Hccheck2026@ORCL19 DIRECTORY=DATA_PUMP_DIR DUMPFILE=hccheck_YYYYMMDD.dmp SCHEMAS=HCCHECK`，"
+    a("- 生产库建议每日逻辑备份：`expdp HCCHECK/<HCCHECK_PASSWORD>@ORCL19 DIRECTORY=DATA_PUMP_DIR DUMPFILE=hccheck_YYYYMMDD.dmp SCHEMAS=HCCHECK`，"
       "并将 dmp 落到 `F:\\DouBao\\backup` 等非系统盘。")
     a("- 当前开发库为 NOARCHIVELOG、无 FRA，不支持在线热备与时间点恢复；正式部署应开启归档或配置 RMAN。")
     a("- 升级结构前先 `expdp` 全量备份；`10/11` 等增量脚本均提供 `scripts/rollback_*.sql` 回滚脚本（执行前需确认）。")

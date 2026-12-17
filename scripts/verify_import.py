@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """P2-4 Excel 导入验证：模板下载 + dry_run 预检（不写库）。"""
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import io
 import json
 import urllib.request
@@ -26,7 +27,7 @@ def call(method, path, token=None, data=None, headers=None, raw=False):
 
 
 def main():
-    lg = call("POST", "/auth/login", data=json.dumps({"username": "admin", "password": "Admin@123"}).encode())
+    lg = call("POST", "/auth/login", data=json.dumps({"username": "admin", "password": admin_password()}).encode())
     token = lg["data"]["token"]
 
     # 1) 模板下载

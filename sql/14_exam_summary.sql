@@ -9,7 +9,7 @@
 -- 特性：仅新增列 / 表 / 索引 / 注释，不修改既有业务数据；可重复执行（幂等）。
 -- 执行（HCCHECK，必须用脚本文件，勿用管道喂多行）：
 --   $env:NLS_LANG="AMERICAN_AMERICA.AL32UTF8"
---   & "F:\WINDOWS.X64_193000_db_home\bin\sqlplus.exe" -S "HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19" '@F:\DouBao\health-check-system\sql\14_exam_summary.sql'
+--   & "F:\WINDOWS.X64_193000_db_home\bin\sqlplus.exe" -S "HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19" '@F:\DouBao\health-check-system\sql\14_exam_summary.sql'
 -- 回滚（需确认后执行）：scripts/rollback_exam_summary.sql
 -- 注意：本脚本执行后，需同步更新后端 biz_exam.py 与前端 Exam.vue（由助手完成）。
 -- ============================================================================

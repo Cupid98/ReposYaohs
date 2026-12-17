@@ -4,7 +4,7 @@
 -- 设计范围   : 扩展 T_SYS_USER / T_SYS_DEPT；新增权限点、角色权限、用户科室、
 --              操作审计、登录日志；种子角色、科室、菜单权限点并授予管理员全部权限
 -- 幂等说明   : 新表为首次 CREATE（重跑前需先 DROP 对应表）；扩展列与种子可重复执行
--- 执行方式   : sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @05_system_rbac.sql
+-- 执行方式   : sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @05_system_rbac.sql
 -- ============================================================================
 SET DEFINE OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE

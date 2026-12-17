@@ -2,9 +2,10 @@
 -- 体检康 · 张三演示单(reg_id=1 / charge_id=1 / person_id=1)完整数据补全
 -- 目标库 : Oracle 19c  ORCL19  业务用户 HCCHECK
 -- 范围   : 仅补演示数据，不删除任何业务数据；脚本幂等，可重复执行
--- 执行   : sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @08_demo_complete.sql
+-- 执行   : sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @08_demo_complete.sql
 -- 说明   : 体检项目表暂无标准单价，收费明细按套餐打包价 120 元在 8 个项目间均摊
 --          （每项 15.00，合计 120.00，与收费单实收一致）；正式使用应维护项目单价。
+-- 数据声明: 本脚本所有人员姓名、身份证号、手机号、单位均为虚构演示数据，仅用于功能验证；生产环境请勿执行本演示脚本。
 -- ============================================================================
 SET DEFINE OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE

@@ -7,7 +7,7 @@
 -- 幂等：对象不存在时自动跳过；可重复执行。
 -- 用法（HCCHECK，脚本文件方式）：
 --   $env:NLS_LANG="AMERICAN_AMERICA.AL32UTF8"
---   & "F:\WINDOWS.X64_193000_db_home\bin\sqlplus.exe" -S "HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19" '@F:\DouBao\health-check-system\scripts\rollback_exam_summary.sql'
+--   & "F:\WINDOWS.X64_193000_db_home\bin\sqlplus.exe" -S "HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19" '@F:\DouBao\health-check-system\scripts\rollback_exam_summary.sql'
 -- ============================================================================
 SET DEFINE OFF;
 

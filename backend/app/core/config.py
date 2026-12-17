@@ -7,6 +7,10 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # backend/ 目录（本文件位于 backend/app/core/config.py，向上两级）
 BASE_DIR = Path(__file__).resolve().parents[2]
 
+# 仅用于本机开发（APP_ENV=dev）的兜底密钥；生产环境必须通过 JWT_SECRET 注入随机长字符串。
+DEV_FALLBACK_JWT_SECRET = "dev-only-insecure-secret-do-not-use-in-prod-2026"
+DEV_DEFAULT_ADMIN_PASSWORD = "Admin@123"
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -20,10 +24,11 @@ class Settings(BaseSettings):
     app_host: str = "127.0.0.1"
     app_port: int = 8000
 
-    # 认证与 Token（本机开发默认值；生产请在 .env 覆盖 jwt_secret）
-    jwt_secret: str = "tjk-dev-secret-change-me-2026"
+    # 认证与 Token：生产环境（APP_ENV=prod）必须在 backend/.env 设置 JWT_SECRET。
+    jwt_secret: str = ""
     jwt_expire_minutes: int = 720
-    admin_default_password: str = "Admin@123"
+    # 内置 admin 初始密码：仅在 admin 不存在时用于首次创建；生产请在 .env 设置并在首登后修改。
+    admin_default_password: str = DEV_DEFAULT_ADMIN_PASSWORD
 
     oracle_user: str = "system"
     oracle_password: str = ""
@@ -40,7 +45,24 @@ class Settings(BaseSettings):
 
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    env = (s.app_env or "dev").strip().lower()
+    is_prod = env in ("prod", "production")
+
+    if not s.jwt_secret:
+        if is_prod:
+            raise RuntimeError(
+                "生产环境（APP_ENV=prod）必须在 backend/.env 设置 JWT_SECRET（随机长字符串），"
+                "禁止使用公开兜底密钥。"
+            )
+        # 开发环境：使用仅本机生效的固定兜底密钥，保证重启后登录态稳定。
+        s.jwt_secret = DEV_FALLBACK_JWT_SECRET
+
+    if is_prod and s.admin_default_password == DEV_DEFAULT_ADMIN_PASSWORD:
+        print("[security][WARN] 仍在使用内置管理员默认密码 Admin@123；"
+              "请在 backend/.env 设置 ADMIN_DEFAULT_PASSWORD，并在首次登录后立即修改。")
+
+    return s
 
 
 settings = get_settings()

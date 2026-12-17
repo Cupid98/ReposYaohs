@@ -4,7 +4,7 @@
 -- 设计范围   : 行政区域 / 行业 / 工种 / 单位性质 / 证类 / 培训内容 / 证号规则 /
 --              体检套餐 / 套餐项目 / 体检项目 / 体检结论 / 报表模板
 -- 幂等说明   : 新表为首次 CREATE；种子按业务编码 NOT EXISTS 幂等，可重复执行
--- 执行方式   : sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @06_base_data.sql
+-- 执行方式   : sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @06_base_data.sql
 -- ============================================================================
 SET DEFINE OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE

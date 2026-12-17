@@ -10,6 +10,7 @@
 幂等：若 reg1 已发证，则跳过发证写操作，仅校验台账 / 打印 / 状态。
 回滚：见 scripts/rollback_cert_issue.sql（需人工确认后执行）。
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import urllib.error
 import urllib.request
@@ -37,7 +38,7 @@ def call(method, path, token=None, payload=None):
 
 
 def main():
-    st, lg = call("POST", "/auth/login", payload={"username": "admin", "password": "Admin@123"})
+    st, lg = call("POST", "/auth/login", payload={"username": "admin", "password": admin_password()})
     assert st == 200 and lg["code"] == 0, lg
     token = lg["data"]["token"]
 

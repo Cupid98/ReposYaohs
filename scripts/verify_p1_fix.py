@@ -2,6 +2,7 @@
 """P1 修复复验：分页上限放宽(le=1000) + rows_to_dicts 处理 CLOB。
 运行：python scripts/verify_p1_fix.py
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import urllib.request
 import urllib.error
@@ -29,7 +30,7 @@ def req(method, path, token=None, body=None):
 
 
 st, login = req("POST", "/api/auth/login",
-                body={"username": "admin", "password": "Admin@123"})
+                body={"username": "admin", "password": admin_password()})
 if st != 200 or login.get("code") != 0:
     print("LOGIN FAIL", st, login)
     raise SystemExit(1)

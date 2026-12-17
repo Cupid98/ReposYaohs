@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """P2 后端增强验证：意见范文 CRUD 资源、检查结果 result_status、指引单/结果 person_id。只读。"""
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import urllib.request
 
@@ -21,7 +22,7 @@ def get(path, token):
 
 
 def main():
-    login = post("/auth/login", {"username": "admin", "password": "Admin@123"})
+    login = post("/auth/login", {"username": "admin", "password": admin_password()})
     assert login.get("code") == 0, login
     token = login["data"]["token"]
 

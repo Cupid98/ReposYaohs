@@ -12,6 +12,7 @@
 - 流程结束后单据停在 REPORTED/PRINTED，脚本不自动删除（已走流程的单据无法走登记删除接口，
   物理清理需另行确认 SQL）；末尾打印 reg_id / report_id 便于人工核对与清理。
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import sys
 import time
@@ -20,7 +21,7 @@ import urllib.request
 
 BASE = "http://127.0.0.1:8000"
 USERNAME = "admin"
-PASSWORD = "Admin@123"
+PASSWORD = admin_password()
 
 passed = 0
 failed = 0

@@ -19,8 +19,17 @@ function Check($name, $cond, $detail) {
   else { Write-Host "[FAIL] $name  $detail" -ForegroundColor Red; throw "冒烟失败：$name" }
 }
 
-# 1) 登录
-$login = Invoke-Api 'POST' '/auth/login' @{ username = 'admin'; password = 'Admin@123' } $null
+# 1) 登录（管理员口令从环境变量 ADMIN_PASSWORD 或 backend/.env 的 ADMIN_DEFAULT_PASSWORD 读取，勿硬编码）
+$adminPwd = $env:ADMIN_PASSWORD
+if (-not $adminPwd) {
+  $envFile = Join-Path $PSScriptRoot '..\backend\.env'
+  if (Test-Path $envFile) {
+    $envLine = Get-Content $envFile | Where-Object { $_ -match '^\s*ADMIN_DEFAULT_PASSWORD\s*=' } | Select-Object -First 1
+    if ($envLine) { $adminPwd = ($envLine -split '=', 2)[1].Trim('"').Trim("'") }
+  }
+}
+if (-not $adminPwd) { throw '未找到管理员密码：请设置环境变量 ADMIN_PASSWORD，或在 backend/.env 配置 ADMIN_DEFAULT_PASSWORD' }
+$login = Invoke-Api 'POST' '/auth/login' @{ username = 'admin'; password = $adminPwd } $null
 $token = $login.data.token
 Check '登录获取 token' ($token.Length -gt 20) "token 长度=$($token.Length)"
 

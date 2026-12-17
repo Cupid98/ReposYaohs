@@ -8,6 +8,7 @@
 说明：写流程产生的自测记录最终为软删（is_deleted=1），不出现在列表；
 如需物理清除，可执行脚本末尾打印的 DELETE 语句（需另行确认）。
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import sys
 import time
@@ -16,7 +17,7 @@ import urllib.request
 
 BASE = "http://127.0.0.1:8000"
 USERNAME = "admin"
-PASSWORD = "Admin@123"
+PASSWORD = admin_password()
 
 passed = 0
 failed = 0

@@ -6,9 +6,9 @@ Oracle 只读连接检查脚本（不执行任何 DDL/DML，仅查询数据字�
   ORACLE_PASSWORD  密码（必填，不硬编码进脚本）
   ORACLE_DSN       默认 127.0.0.1:1521/ORCL19
 
-PowerShell 用法：
-  $env:ORACLE_USER='system'; $env:ORACLE_PASSWORD='orcl'
-  python F:\DouBao\health-check-system\scripts\check_connection.py
+PowerShell 用法（口令通过环境变量注入，勿写入脚本）：
+  $env:ORACLE_USER='system'; $env:ORACLE_PASSWORD='<SYSTEM_PASSWORD>'
+  python F:/DouBao/health-check-system/scripts/check_connection.py
 """
 import os
 import sys

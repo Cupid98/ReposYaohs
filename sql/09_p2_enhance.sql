@@ -5,7 +5,7 @@
 --   ② 新建 T_BIZ_MEDICAL_RECORD（既往病史/家族史/职业史/问诊）
 --   ③ 新建 T_BASE_OPINION_TEMPLATE（主检意见范文）+ 6 条种子
 -- 幂等：可重复执行；Oracle 19c 非 CDB，业务用户 HCCHECK。
--- 用法：sqlplus HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19 @09_p2_enhance.sql
+-- 用法：sqlplus HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19 @09_p2_enhance.sql
 -- ============================================================================
 SET DEFINE OFF
 WHENEVER SQLERROR EXIT SQL.SQLCODE

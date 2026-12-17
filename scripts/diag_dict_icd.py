@@ -2,8 +2,9 @@
 """只读诊断：dict/items、icd/diseases 503 根因（对比后端 SQL 引用列与实际表结构）。不写库。"""
 import oracledb
 
-DSN = "127.0.0.1:1521/ORCL19"
-conn = oracledb.connect(user="HCCHECK", password="Hccheck2026", dsn=DSN)
+from _env import oracle_config
+
+conn = oracledb.connect(**oracle_config())
 cur = conn.cursor()
 
 for tbl in ["T_DICT_ITEM", "T_ICD_DISEASE", "T_DICT_TYPE", "T_ICD_CATEGORY"]:

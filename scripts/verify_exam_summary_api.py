@@ -9,6 +9,7 @@
 
 用法：python scripts/verify_exam_summary_api.py
 """
+from _env import admin_password  # 管理员口令从环境变量/backend/.env 读取，勿硬编码
 import json
 import time
 import urllib.error
@@ -35,7 +36,7 @@ def login_with_retry(retries=6):
     last = None
     for i in range(retries):
         try:
-            st, r = call("POST", "/auth/login", body={"username": "admin", "password": "Admin@123"})
+            st, r = call("POST", "/auth/login", body={"username": "admin", "password": admin_password()})
             if st == 200 and r.get("code") == 0:
                 return r["data"]["token"]
             last = r

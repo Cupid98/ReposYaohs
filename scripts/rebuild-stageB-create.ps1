@@ -58,7 +58,7 @@ SELECT 'DB='||name||'|'||open_mode||'|'||log_mode FROM v$database;
 EXIT;
 '@
 Write-Output "VERIFY_INSTANCE"
-$verify | & "$oh\bin\sqlplus.exe" -S "system/orcl@//127.0.0.1:1521/ORCL19" 2>&1 | Out-String | Write-Output
+$verify | & "$oh\bin\sqlplus.exe" -S "system/<SYSTEM_PASSWORD>@//127.0.0.1:1521/ORCL19" 2>&1 | Out-String | Write-Output
 
 Write-Output "STAGE_B_DONE $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Stop-Transcript | Out-Null

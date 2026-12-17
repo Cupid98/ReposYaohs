@@ -6,9 +6,11 @@ import sys
 import json
 import oracledb
 
+from _env import oracle_config
+
 sys.stdout.reconfigure(encoding="utf-8")
 
-conn = oracledb.connect(user="HCCHECK", password="Hccheck2026", dsn="127.0.0.1:1521/ORCL19")
+conn = oracledb.connect(**oracle_config())
 cur = conn.cursor()
 
 

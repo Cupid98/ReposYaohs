@@ -17,7 +17,7 @@
 --
 -- 执行范式（PowerShell，先设 NLS_LANG）：
 --   $env:NLS_LANG="AMERICAN_AMERICA.AL32UTF8"
---   & "F:\WINDOWS.X64_193000_db_home\bin\sqlplus.exe" -S "HCCHECK/Hccheck2026@127.0.0.1:1521/ORCL19" '@F:\DouBao\health-check-system\scripts\rollback_blacklist.sql'
+--   & "F:\WINDOWS.X64_193000_db_home\bin\sqlplus.exe" -S "HCCHECK/<HCCHECK_PASSWORD>@127.0.0.1:1521/ORCL19" '@F:\DouBao\health-check-system\scripts\rollback_blacklist.sql'
 -- ============================================================================
 SET DEFINE OFF;
 

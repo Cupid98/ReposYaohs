@@ -19,7 +19,7 @@ Write-Output "WAIT_DB_OPEN_BEGIN"
 $ready = $false
 for ($i = 0; $i -lt 40; $i++) {
     $probe = "SET ECHO OFF FEEDBACK OFF PAGESIZE 0`nSELECT 'OPEN_OK' FROM v`$database WHERE open_mode='READ WRITE';`nEXIT;`n"
-    $out = $probe | & "$oh\bin\sqlplus.exe" -S "system/orcl@//$dsn" 2>&1
+    $out = $probe | & "$oh\bin\sqlplus.exe" -S "system/<SYSTEM_PASSWORD>@//$dsn" 2>&1
     if ("$out" -match 'OPEN_OK') { $ready = $true; break }
     Start-Sleep -Seconds 5
 }
@@ -33,17 +33,17 @@ if (-not $ready) {
 
 # 2) create HCCHECK user as system
 Write-Output "CREATE_USER_BEGIN"
-"EXIT" | & "$oh\bin\sqlplus.exe" -S "system/orcl@//$dsn" ("@" + $base + "\sql\03_create_hccheck_user.sql") 2>&1 | Out-String | Write-Output
+"EXIT" | & "$oh\bin\sqlplus.exe" -S "system/<SYSTEM_PASSWORD>@//$dsn" ("@" + $base + "\sql\03_create_hccheck_user.sql") 2>&1 | Out-String | Write-Output
 Write-Output "CREATE_USER_DONE"
 
 # 3) schema DDL as HCCHECK
 Write-Output "RUN_SCHEMA_BEGIN"
-"EXIT" | & "$oh\bin\sqlplus.exe" -S "HCCHECK/Hccheck2026@//$dsn" ("@" + $base + "\sql\01_schema_mvp.sql") 2>&1 | Out-String | Write-Output
+"EXIT" | & "$oh\bin\sqlplus.exe" -S "HCCHECK/<HCCHECK_PASSWORD>@//$dsn" ("@" + $base + "\sql\01_schema_mvp.sql") 2>&1 | Out-String | Write-Output
 Write-Output "RUN_SCHEMA_DONE"
 
 # 4) seed data as HCCHECK
 Write-Output "RUN_SEED_BEGIN"
-"EXIT" | & "$oh\bin\sqlplus.exe" -S "HCCHECK/Hccheck2026@//$dsn" ("@" + $base + "\sql\02_seed_dict.sql") 2>&1 | Out-String | Write-Output
+"EXIT" | & "$oh\bin\sqlplus.exe" -S "HCCHECK/<HCCHECK_PASSWORD>@//$dsn" ("@" + $base + "\sql\02_seed_dict.sql") 2>&1 | Out-String | Write-Output
 Write-Output "RUN_SEED_DONE"
 
 # 5) verify row counts
@@ -58,7 +58,7 @@ SELECT 'ICD_CATEGORY='||COUNT(*) FROM T_ICD_CATEGORY;
 SELECT 'ICD_DISEASE='||COUNT(*) FROM T_ICD_DISEASE;
 EXIT;
 '@
-$verify | & "$oh\bin\sqlplus.exe" -S "HCCHECK/Hccheck2026@//$dsn" 2>&1 | Out-String | Write-Output
+$verify | & "$oh\bin\sqlplus.exe" -S "HCCHECK/<HCCHECK_PASSWORD>@//$dsn" 2>&1 | Out-String | Write-Output
 
 Write-Output "STAGE_C_DONE $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
 Stop-Transcript | Out-Null

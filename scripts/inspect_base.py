@@ -3,8 +3,10 @@
 import sys
 import oracledb
 
+from _env import oracle_config
+
 sys.stdout.reconfigure(encoding="utf-8")
-conn = oracledb.connect(user="HCCHECK", password="Hccheck2026", dsn="127.0.0.1:1521/ORCL19")
+conn = oracledb.connect(**oracle_config())
 cur = conn.cursor()
 
 for t in ["T_BASE_INDUSTRY", "T_BASE_JOB", "T_BASE_REGION", "T_BASE_CERT_TYPE",
