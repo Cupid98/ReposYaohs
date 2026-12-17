@@ -1,0 +1,75 @@
+-- ============================================================================
+-- 10. P3-3 正式发证台账 T_BIZ_CERT（任务 #29 正式发证）
+-- ----------------------------------------------------------------------------
+-- 用途：P3-1 证件打印中心仅生成“预览证号”，本脚本新增正式发证持久化表：
+--   证号唯一、登记单/报告/人员/发证操作人关联、签发与有效期、打印次数、发证状态。
+-- 特性：仅新增表 / 索引 / 注释，不修改任何既有业务数据；可重复执行（幂等）。
+-- 回滚（需在用户确认后执行，见 scripts/rollback_cert_issue.sql）：
+--   DROP TABLE T_BIZ_CERT CASCADE CONSTRAINTS;
+--   并将对应登记单 STATUS 由 CERTIFIED 回退为 REPORTED。
+-- ============================================================================
+SET DEFINE OFF;
+
+DECLARE
+  v_cnt NUMBER;
+BEGIN
+  SELECT COUNT(*) INTO v_cnt FROM user_tables WHERE table_name = 'T_BIZ_CERT';
+  IF v_cnt = 0 THEN
+    EXECUTE IMMEDIATE q'[
+CREATE TABLE T_BIZ_CERT (
+    CERT_ID         NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    CERT_NO         VARCHAR2(40 CHAR)  NOT NULL,
+    REG_ID          NUMBER             NOT NULL,
+    REPORT_ID       NUMBER,
+    PERSON_ID       NUMBER             NOT NULL,
+    CERT_TYPE       VARCHAR2(30 CHAR)  NOT NULL,
+    NO_RULE_ID      NUMBER,
+    ISSUE_DATE      DATE DEFAULT SYSDATE NOT NULL,
+    VALID_MONTHS    NUMBER(4),
+    EXPIRE_DATE     DATE,
+    STATUS          VARCHAR2(16 CHAR) DEFAULT 'ISSUED' NOT NULL,
+    PRINT_COUNT     NUMBER(6) DEFAULT 0 NOT NULL,
+    LAST_PRINT_AT   DATE,
+    ISSUED_BY       NUMBER,
+    ISSUED_BY_NAME  VARCHAR2(64 CHAR),
+    REMARK          VARCHAR2(500 CHAR),
+    CREATED_AT      DATE DEFAULT SYSDATE,
+    UPDATED_AT      DATE,
+    IS_DELETED      NUMBER(1) DEFAULT 0 NOT NULL,
+    CONSTRAINT UK_BIZ_CERT_NO UNIQUE (CERT_NO),
+    CONSTRAINT FK_BIZ_CERT_REG FOREIGN KEY (REG_ID) REFERENCES T_BIZ_REGISTRATION (ID),
+    CONSTRAINT FK_BIZ_CERT_PERSON FOREIGN KEY (PERSON_ID) REFERENCES T_BIZ_PERSON (ID),
+    CONSTRAINT FK_BIZ_CERT_REPORT FOREIGN KEY (REPORT_ID) REFERENCES T_BIZ_REPORT (ID),
+    CONSTRAINT FK_BIZ_CERT_USER FOREIGN KEY (ISSUED_BY) REFERENCES T_SYS_USER (ID)
+)]';
+  END IF;
+END;
+/
+
+DECLARE
+  PROCEDURE add_idx(p_name VARCHAR2, p_ddl VARCHAR2) IS
+    v_cnt NUMBER;
+  BEGIN
+    SELECT COUNT(*) INTO v_cnt FROM user_indexes WHERE index_name = p_name;
+    IF v_cnt = 0 THEN
+      EXECUTE IMMEDIATE p_ddl;
+    END IF;
+  END;
+BEGIN
+  add_idx('IDX_BIZ_CERT_REG',        'CREATE INDEX IDX_BIZ_CERT_REG ON T_BIZ_CERT (REG_ID)');
+  add_idx('IDX_BIZ_CERT_PERSON',      'CREATE INDEX IDX_BIZ_CERT_PERSON ON T_BIZ_CERT (PERSON_ID)');
+  add_idx('IDX_BIZ_CERT_TYPE_STATUS','CREATE INDEX IDX_BIZ_CERT_TYPE_STATUS ON T_BIZ_CERT (CERT_TYPE, STATUS)');
+  add_idx('IDX_BIZ_CERT_ISSUE',       'CREATE INDEX IDX_BIZ_CERT_ISSUE ON T_BIZ_CERT (ISSUE_DATE)');
+END;
+/
+
+COMMENT ON TABLE  T_BIZ_CERT IS '正式发证台账（健康证/培训证；证号持久化、有效期、打印次数、发证操作人）';
+COMMENT ON COLUMN T_BIZ_CERT.CERT_NO IS '正式证号（按 T_BASE_CERT_NO_RULE 生成，唯一）';
+COMMENT ON COLUMN T_BIZ_CERT.REG_ID IS '来源体检登记单 ID';
+COMMENT ON COLUMN T_BIZ_CERT.REPORT_ID IS '来源总检报告 ID';
+COMMENT ON COLUMN T_BIZ_CERT.CERT_TYPE IS '证类：CERT_HEALTH 健康证 / CERT_TRAIN 培训证';
+COMMENT ON COLUMN T_BIZ_CERT.ISSUE_DATE IS '实际签发日期（发证当日）';
+COMMENT ON COLUMN T_BIZ_CERT.EXPIRE_DATE IS '有效期至 = 签发日 + VALID_MONTHS';
+COMMENT ON COLUMN T_BIZ_CERT.STATUS IS 'ISSUED 已发证 / REVOKED 已作废（作废功能后续开放）';
+COMMENT ON COLUMN T_BIZ_CERT.PRINT_COUNT IS '证件打印次数（台账“打印”动作累加）';
+COMMENT ON COLUMN T_BIZ_CERT.ISSUED_BY IS '发证操作人 T_SYS_USER.ID';

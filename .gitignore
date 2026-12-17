@@ -1,0 +1,42 @@
+# ===== 体检康 · Git 忽略规则 =====
+
+# 真实环境配置（含数据库口令 / JWT 密钥，严禁提交；模板见 backend/.env.example）
+backend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Node / 前端依赖（构建产物 dist/ 保留入库，便于 clone 后直接部署）
+frontend/node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 日志与运行产物
+*.log
+*.done
+logs/
+*.sqlite
+*.db
+backend/uploads/
+
+# 无头浏览器临时配置（可能含会话 Cookie）与自动登录截图辅助页（public 源与 dist 构建副本均排除）
+scripts/.edge-prof-*/
+**/__shot.html
+docs/probe.png
+
+# 打包产物与本地暂存目录
+*.zip
+health-check-system-release/
+release/
+
+# 编辑器 / 操作系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

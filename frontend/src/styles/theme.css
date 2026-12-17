@@ -1,0 +1,243 @@
+/* ============================================================
+   体检康 · C 高端私立医疗风主题
+   三套皮肤：light 亮色（米白/墨绿/哑金）、gray 高级灰（石墨/香槟银）、eye 护眼（豆沙绿/暖米）
+   切换方式：<html data-theme="light|gray|eye">，由 MainLayout 控制并持久化
+   ============================================================ */
+
+/* ---------- 亮色（默认） ---------- */
+:root {
+  --c-bg: #f5f1e8;          /* 米白背景 */
+  --c-bg-soft: #efe9db;
+  --c-surface: #fffdf8;     /* 卡片暖白 */
+  --c-primary: #1e4d3f;     /* 墨绿主色 */
+  --c-primary-deep: #14352b;
+  --c-primary-soft: #2f6b57;
+  --c-gold: #b8995a;        /* 哑金 */
+  --c-gold-deep: #9a7d42;
+  --c-gold-soft: #e3d6b8;
+  --c-ink: #22302b;         /* 墨色正文 */
+  --c-muted: #6f7a73;       /* 次要文字 */
+  --c-line: #e7e0d1;        /* 描边 */
+  --c-danger: #b4554a;
+  --c-card-shadow: rgba(30, 77, 63, 0.07);
+
+  /* 侧栏 / 顶栏 / 表面 */
+  --c-sidebar-grad: linear-gradient(180deg, #173a2f 0%, #102a22 100%);
+  --c-sidebar-brand: #f3ead6;
+  --c-sidebar-text: rgba(255, 255, 255, 0.72);
+  --c-sidebar-sub: rgba(255, 255, 255, 0.55);
+  --c-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --c-sidebar-active-bg: linear-gradient(90deg, rgba(184, 153, 90, 0.24), rgba(184, 153, 90, 0.07));
+  --c-sidebar-active-text: #f0e2c2;
+  --c-date-border: rgba(184, 153, 90, 0.28);
+  --c-date-bg: rgba(255, 255, 255, 0.04);
+  --c-topbar-bg: rgba(255, 253, 248, 0.86);
+  --c-avatar-border: rgba(184, 153, 90, 0.5);
+  --c-table-head-bg: #f3efe4;
+  --c-scrollbar: #cfc7b4;
+  --c-scrollbar-hover: #b8ad94;
+  --c-stat-bar-bg: #efe9db;
+
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+  /* Element Plus 主题覆盖 */
+  --el-color-primary: #1e4d3f;
+  --el-color-primary-light-3: #557d70;
+  --el-color-primary-light-5: #84a398;
+  --el-color-primary-light-7: #b3c6bf;
+  --el-color-primary-light-8: #cdd9d4;
+  --el-color-primary-light-9: #e8efec;
+  --el-color-primary-dark-2: #173d32;
+  --el-border-radius-base: 8px;
+  --el-font-family: var(--font-sans);
+  --el-text-color-primary: var(--c-ink);
+  --el-text-color-regular: #3c4742;
+  --el-border-color: var(--c-line);
+  --el-fill-color-blank: var(--c-surface);
+  --el-bg-color: var(--c-surface);
+  --el-fill-color-light: var(--c-bg-soft);
+}
+
+/* ---------- 高级灰（石墨 + 香槟银） ---------- */
+[data-theme="gray"] {
+  --c-bg: #f2f3f5;
+  --c-bg-soft: #e8eaed;
+  --c-surface: #ffffff;
+  --c-primary: #4b5563;
+  --c-primary-deep: #374151;
+  --c-primary-soft: #6b7280;
+  --c-gold: #a79a86;
+  --c-gold-deep: #8a7d69;
+  --c-gold-soft: #ddd6ca;
+  --c-ink: #1f2937;
+  --c-muted: #6b7280;
+  --c-line: #e5e7eb;
+  --c-danger: #b4554a;
+  --c-card-shadow: rgba(31, 41, 55, 0.08);
+
+  --c-sidebar-grad: linear-gradient(180deg, #33383d 0%, #22262a 100%);
+  --c-sidebar-brand: #f3f4f6;
+  --c-sidebar-text: rgba(255, 255, 255, 0.68);
+  --c-sidebar-sub: rgba(255, 255, 255, 0.5);
+  --c-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --c-sidebar-active-bg: linear-gradient(90deg, rgba(167, 154, 134, 0.28), rgba(167, 154, 134, 0.08));
+  --c-sidebar-active-text: #f5f6f7;
+  --c-date-border: rgba(167, 154, 134, 0.3);
+  --c-date-bg: rgba(255, 255, 255, 0.04);
+  --c-topbar-bg: rgba(255, 255, 255, 0.88);
+  --c-avatar-border: rgba(167, 154, 134, 0.55);
+  --c-table-head-bg: #f1f2f4;
+  --c-scrollbar: #c7ccd2;
+  --c-scrollbar-hover: #aab1b9;
+  --c-stat-bar-bg: #e8eaed;
+
+  --el-color-primary: #4b5563;
+  --el-color-primary-light-3: #7d8590;
+  --el-color-primary-light-5: #a3aab3;
+  --el-color-primary-light-7: #c8cdd3;
+  --el-color-primary-light-8: #d9dde1;
+  --el-color-primary-light-9: #eef0f2;
+  --el-color-primary-dark-2: #374151;
+  --el-text-color-primary: #1f2937;
+  --el-text-color-regular: #374151;
+  --el-border-color: #e5e7eb;
+  --el-fill-color-blank: #ffffff;
+  --el-bg-color: #ffffff;
+  --el-fill-color-light: #f2f3f5;
+}
+
+/* ---------- 护眼（豆沙绿 / 暖米） ---------- */
+[data-theme="eye"] {
+  --c-bg: #e9efe3;
+  --c-bg-soft: #dde7d6;
+  --c-surface: #f6f9f1;
+  --c-primary: #5e8069;
+  --c-primary-deep: #46634f;
+  --c-primary-soft: #7a9b82;
+  --c-gold: #b0945f;
+  --c-gold-deep: #92784a;
+  --c-gold-soft: #e2d8bf;
+  --c-ink: #2c3a31;
+  --c-muted: #5f6f64;
+  --c-line: #d6dfcf;
+  --c-danger: #b4554a;
+  --c-card-shadow: rgba(70, 99, 79, 0.08);
+
+  --c-sidebar-grad: linear-gradient(180deg, #46624f 0%, #33493c 100%);
+  --c-sidebar-brand: #f2f7ec;
+  --c-sidebar-text: rgba(255, 255, 255, 0.78);
+  --c-sidebar-sub: rgba(255, 255, 255, 0.6);
+  --c-sidebar-hover: rgba(255, 255, 255, 0.1);
+  --c-sidebar-active-bg: linear-gradient(90deg, rgba(176, 148, 95, 0.28), rgba(176, 148, 95, 0.08));
+  --c-sidebar-active-text: #f4f9ee;
+  --c-date-border: rgba(176, 148, 95, 0.32);
+  --c-date-bg: rgba(255, 255, 255, 0.05);
+  --c-topbar-bg: rgba(246, 249, 241, 0.92);
+  --c-avatar-border: rgba(176, 148, 95, 0.55);
+  --c-table-head-bg: #e3ecdc;
+  --c-scrollbar: #c2cdb8;
+  --c-scrollbar-hover: #a6b59a;
+  --c-stat-bar-bg: #dde7d6;
+
+  --el-color-primary: #5e8069;
+  --el-color-primary-light-3: #85a18e;
+  --el-color-primary-light-5: #a9bdaf;
+  --el-color-primary-light-7: #ccd8cf;
+  --el-color-primary-light-8: #dde5dd;
+  --el-color-primary-light-9: #eef3eb;
+  --el-color-primary-dark-2: #46634f;
+  --el-text-color-primary: #2c3a31;
+  --el-text-color-regular: #415047;
+  --el-border-color: #d6dfcf;
+  --el-fill-color-blank: #f6f9f1;
+  --el-bg-color: #f6f9f1;
+  --el-fill-color-light: #e9efe3;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { height: 100%; margin: 0; }
+
+body {
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .25s ease, color .25s ease;
+}
+
+.font-serif { font-family: var(--font-serif); }
+
+/* 细滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--c-scrollbar); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-scrollbar-hover); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* 通用卡片 */
+.k-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-radius: 14px;
+  box-shadow: 0 10px 34px var(--c-card-shadow);
+  transition: background-color .25s ease, border-color .25s ease;
+}
+
+.k-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.k-card-title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c-primary-deep);
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.k-card-title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--c-gold), var(--c-gold-deep));
+}
+
+/* 页面标题 */
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--c-primary-deep);
+  margin: 0;
+  letter-spacing: 1px;
+}
+.page-subtitle { color: var(--c-muted); font-size: 13px; margin-top: 6px; }
+
+/* Element 组件细节微调 */
+.el-card { border-color: var(--c-line); }
+.el-table { --el-table-border-color: var(--c-line); --el-table-header-bg-color: var(--c-table-head-bg); }
+.el-table th.el-table__cell {
+  background: var(--c-table-head-bg) !important;
+  color: var(--c-primary-deep);
+  font-weight: 600;
+}
+.el-button--primary {
+  --el-button-bg-color: var(--c-primary);
+  --el-button-border-color: var(--c-primary);
+  --el-button-hover-bg-color: var(--c-primary-soft);
+  --el-button-hover-border-color: var(--c-primary-soft);
+}
+.el-menu { border-right: none !important; }
+
+/* 数字等宽，便于统计对齐 */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }

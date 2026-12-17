@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>体检康 · 体检管理系统</title>
+    <script>
+      // 首屏前恢复主题，避免刷新闪烁；URL ?theme= 优先
+      (function () {
+        try {
+          var t = new URLSearchParams(location.search).get('theme');
+          if (['light', 'gray', 'eye'].indexOf(t) === -1) {
+            t = localStorage.getItem('tjk-theme');
+          }
+          if (['light', 'gray', 'eye'].indexOf(t) !== -1) {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CjKQ95Jd.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-C3BYpGZ1.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
+</html>
